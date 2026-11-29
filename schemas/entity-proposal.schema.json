@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/entity-proposal.schema.json",
+  "title": "Entity or edge proposal",
+  "description": "One line of staging/entities-proposed.jsonl, written by `brain extract` from starters, and from the owner's own menus and spec sheets (drinks, specs and their edges). A no_spec flag marks a drink no spec covers; it is informational and does not change review. Proposals are deduplicated by normalized alias before they are written. A proposal flagged as a likely duplicate or merge candidate has review: individual and is refused in a batch decision. Proposals are catalog facts, never claims: they carry no asserted_by, stance or concepts.",
+  "type": "object",
+  "required": ["id", "owner", "profile", "type", "sources", "count", "sensitivity", "publication_permission", "review", "flags", "status", "resolved_to", "decision_id", "proposer", "proposed_at"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^prop_[0-9a-f]{12}$"},
+    "owner": {"type": "string"},
+    "profile": {"type": "string"},
+    "type": {"enum": ["entity", "edge"]},
+    "kind": {"type": "string", "description": "entity proposals"},
+    "label": {"type": "string", "description": "entity proposals"},
+    "aliases": {"type": "array", "items": {"type": "object", "required": ["text", "lang"]}, "description": "entity proposals; includes the label"},
+    "from": {"type": "string", "description": "edge proposals: an entity id or an entity-proposal id"},
+    "rel": {"type": "string", "description": "edge proposals"},
+    "to": {"type": "string", "description": "edge proposals: an entity id or an entity-proposal id"},
+    "attrs": {"type": "object"},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["artifact_id", "locator"]}},
+    "count": {"type": "integer", "description": "How many starters named it."},
+    "sensitivity": {"enum": ["public", "internal", "confidential", "privileged"]},
+    "publication_permission": {"type": "boolean"},
+    "review": {"enum": ["batch", "individual"]},
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reason", "with"],
+        "properties": {"reason": {"enum": ["likely_duplicate", "merge_candidate", "no_spec"]}, "with": {"type": "string"}}
+      }
+    },
+    "status": {"enum": ["pending", "accepted", "rejected", "merged"]},
+    "resolved_to": {"type": ["string", "null"], "description": "The entity or edge id an accepted or merged proposal became."},
+    "decision_id": {"type": ["string", "null"]},
+    "proposer": {"type": "object", "required": ["version", "prompt_hash", "model"]},
+    "proposed_at": {"type": "string", "format": "date-time"}
+  },
+  "not": {"anyOf": [{"required": ["asserted_by"]}, {"required": ["stance"]}, {"required": ["concepts"]}]}
+}

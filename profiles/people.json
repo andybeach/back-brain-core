@@ -1,0 +1,25 @@
+{
+  "id": "people",
+  "description": "People and organizations an owner's own writing names, and who belongs to which. Generic vocabulary only: the kinds and relations that may exist, never any instance of them. A person record holds names and nothing else; anything about a person beyond their name, organization and role stays in the source.",
+  "kinds": {
+    "person": {
+      "description": "A named individual: an author, guest, colleague, counterparty or anyone else the owner's material names.",
+      "active": true,
+      "sources": ["essay", "sidebar", "system-alert", "deep-cut", "guide", "note", "transcript", "interview", "other"]
+    },
+    "organization": {
+      "description": "A named company, venue, studio, standards body, publication or other institution.",
+      "active": true,
+      "sources": ["essay", "sidebar", "system-alert", "deep-cut", "guide", "note", "transcript", "interview", "other"]
+    }
+  },
+  "relations": {
+    "member_of": {
+      "description": "A person works at, founded, advises or belongs to an organization, as the text states, with the role and dates when it gives them.",
+      "from": ["person"],
+      "to": ["organization"],
+      "attrs": ["role", "valid_from", "valid_to"],
+      "active": true
+    }
+  }
+}

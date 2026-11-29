@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/claim.schema.json",
+  "title": "PositionClaim",
+  "description": "A staged position extracted from evidence. Only asserted_by.id == the partition's curator (brain.json curator.id, andy when none) AND stance == endorsed is eligible for nomination.",
+  "type": "object",
+  "required": [
+    "id",
+    "owner",
+    "type",
+    "statement",
+    "asserted_by",
+    "stance",
+    "evidence",
+    "concepts",
+    "confidence",
+    "extractor",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^claim_[0-9a-f]{12}$"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "type": {
+      "const": "position"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asserted_by": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "the partition's curator id, or a label for another speaker/source"
+        },
+        "type": {
+          "enum": [
+            "person",
+            "organization",
+            "source",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "stance": {
+      "enum": [
+        "endorsed",
+        "reported",
+        "rejected",
+        "uncertain"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "artifact_id",
+        "locator"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "description": "§<section>¶<paragraph> or §<section>¶<start>-<end>"
+        },
+        "quote": {
+          "type": "string",
+          "description": "Verbatim supporting excerpt"
+        },
+        "speaker": {
+          "type": "string",
+          "description": "The speaker label of the turn the claim comes from, set by code for speaker-attributed artifacts (2026-10-21 amendment)"
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^concept:"
+      }
+    },
+    "proposed_concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "extractor": {
+      "type": "object",
+      "required": [
+        "version",
+        "prompt_hash"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "prompt_hash": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "staged",
+        "nominated",
+        "promoted",
+        "rejected"
+      ]
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nomination_id": {
+      "type": "string",
+      "pattern": "^NOM-[0-9]{3,}$",
+      "description": "Assigned when the claim enters nominations.md"
+    },
+    "about": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(ent|prop)_[0-9a-f]{12}$"
+      },
+      "description": "People phase 2 (2026-10-10): entity (ent_) or entity proposal (prop_) ids of the people and organizations this claim is about. Written by the people reading, never by the model directly; reviewed with the claim."
+    },
+    "about_proposer": {
+      "type": "object",
+      "required": [
+        "version",
+        "prompt_hash"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "prompt_hash": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        }
+      },
+      "description": "The reading that wrote about"
+    }
+  }
+}

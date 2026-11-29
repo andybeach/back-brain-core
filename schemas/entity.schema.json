@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/entity.schema.json",
+  "title": "Entity",
+  "description": "An owner-scoped record for one specific thing, in entities/entities.jsonl of the owner repository. Written only by `brain commit-nominations` from a recorded curator decision. A merged entity keeps its id and points at the survivor through merged_into, so references never break. Every read passes authorize() for retrieve.",
+  "type": "object",
+  "required": ["id", "owner", "profile", "kind", "label", "aliases", "external_ids", "status", "merged_into", "created_by", "decision_id"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^ent_[0-9a-f]{12}$", "description": "Generated; never derived from the label."},
+    "owner": {"type": "string", "minLength": 1},
+    "profile": {"type": "string", "description": "The profile that declares this entity's kind, e.g. beverage."},
+    "kind": {"type": "string", "description": "Must be a kind the profile declares active."},
+    "label": {"type": "string", "minLength": 1},
+    "aliases": {
+      "type": "array",
+      "description": "Every known name, in every language, including the label.",
+      "items": {
+        "type": "object",
+        "required": ["text", "lang"],
+        "additionalProperties": false,
+        "properties": {"text": {"type": "string", "minLength": 1}, "lang": {"type": "string", "description": "Language code, or und when unknown."}}
+      }
+    },
+    "external_ids": {"type": "object", "maxProperties": 0, "description": "Links to external registries. Stays empty until the curator decides which registries to link (2026-10-04 amendment)."},
+    "status": {"enum": ["active", "merged"]},
+    "merged_into": {"type": ["string", "null"], "pattern": "^ent_[0-9a-f]{12}$"},
+    "created_by": {"enum": ["curator", "nomination"]},
+    "sensitivity": {"enum": ["public", "internal", "confidential", "privileged"], "description": "Defaults to internal when absent. Inherited from the most restrictive source artifact."},
+    "policies": {"type": "array", "items": {"type": "string"}},
+    "publication_permission": {"type": "boolean", "description": "Defaults to false. True only when every source artifact is published."},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "locator"],
+        "properties": {"artifact_id": {"type": "string", "pattern": "^art_[0-9a-f]{12}$"}, "locator": {"type": ["string", "null"]}}
+      }
+    },
+    "proposal_id": {"type": "string", "pattern": "^prop_[0-9a-f]{12}$"},
+    "decision_id": {"type": "string", "description": "The curator decision that created or last changed this record."},
+    "decided_by": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

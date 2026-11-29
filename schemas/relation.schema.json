@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/relation.schema.json",
+  "title": "CanonRelation",
+  "description": "A curator decision about a pair of canon positions (2026-10-07 amendment). a is the older position by valid_from, b the newer; never by promoted_at. independent is written only when the curator rules a proposed pair out, so it is never proposed again.",
+  "type": "object",
+  "required": ["id", "owner", "kind", "a", "b", "qualifier", "decided_by", "decided_at", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^rel_[0-9a-f]{12}$"},
+    "owner": {"type": "string"},
+    "kind": {"enum": ["supersede", "tension", "duplicate", "independent"]},
+    "a": {"type": "string", "pattern": "^canon_[0-9a-f]{12}$"},
+    "b": {"type": "string", "pattern": "^canon_[0-9a-f]{12}$"},
+    "qualifier": {"type": ["string", "null"], "description": "Tension only: the curator's wording, verbatim."},
+    "reversed": {"type": "boolean", "description": "Supersede only: true when the curator ruled that the older position stands and replaces the newer."},
+    "decided_by": {"type": "string"},
+    "decided_at": {"type": "string", "format": "date-time"},
+    "source": {"enum": ["nomination", "audit"]},
+    "reference": {"type": "string", "description": "The NOM-… or CONFLICT-… block the decision came from."},
+    "note": {"type": "string"}
+  }
+}

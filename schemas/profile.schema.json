@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/profile.schema.json",
+  "title": "Entity profile",
+  "description": "The closed list of entity kinds and relations for one domain, in profiles/<id>.json. Generic vocabulary only, never an instance. An owner repository names its profile in brain.json. Only kinds and relations marked active may be proposed or approved; a relation is live only when its endpoint kinds are active too. A kind may list the artifact types it may be proposed from (sources); without sources any type may propose it, and an edge may be proposed from a source when both endpoint kinds may. seed_concepts is generic domain vocabulary a new partition starts with as curator-approved concepts; it is written by hand and never derived from an owner's concepts.",
+  "type": "object",
+  "required": ["id", "kinds", "relations"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "description": {"type": "string"},
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["active"],
+        "properties": {
+          "description": {"type": "string"},
+          "active": {"type": "boolean"},
+          "sources": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "relations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["from", "to", "active"],
+        "properties": {
+          "description": {"type": "string"},
+          "from": {"type": "array", "items": {"type": "string"}},
+          "to": {"type": "array", "items": {"type": "string"}},
+          "attrs": {"type": "array", "items": {"type": "string"}},
+          "active": {"type": "boolean"}
+        }
+      }
+    },
+    "seed_concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {"type": "string"},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "description": {"type": "string"}
+        }
+      }
+    }
+  }
+}

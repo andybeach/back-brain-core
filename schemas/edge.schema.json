@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/edge.schema.json",
+  "title": "Edge",
+  "description": "A typed relation between two entities, in entities/edges.jsonl of the owner repository. Written only by `brain commit-nominations` from a recorded curator decision. Endpoints are entity ids as they were when the edge was approved; a later merge leaves them as written and readers resolve them through merged_into. Every read passes authorize() for retrieve.",
+  "type": "object",
+  "required": ["id", "owner", "profile", "from", "rel", "to", "attrs", "evidence", "decision_id"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^edge_[0-9a-f]{12}$"},
+    "owner": {"type": "string", "minLength": 1},
+    "profile": {"type": "string"},
+    "from": {"type": "string", "pattern": "^ent_[0-9a-f]{12}$"},
+    "rel": {"type": "string", "description": "Must be a relation the profile declares active, between the kinds it allows."},
+    "to": {"type": "string", "pattern": "^ent_[0-9a-f]{12}$"},
+    "attrs": {"type": "object", "description": "Relation attributes the profile declares, e.g. {amount, unit} on uses."},
+    "evidence": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["artifact_id", "locator"],
+          "properties": {"artifact_id": {"type": "string", "pattern": "^art_[0-9a-f]{12}$"}, "locator": {"type": ["string", "null"]}}
+        }
+      ]
+    },
+    "sensitivity": {"enum": ["public", "internal", "confidential", "privileged"]},
+    "policies": {"type": "array", "items": {"type": "string"}},
+    "publication_permission": {"type": "boolean"},
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "proposal_id": {"type": "string", "pattern": "^prop_[0-9a-f]{12}$"},
+    "decision_id": {"type": "string"},
+    "decided_by": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

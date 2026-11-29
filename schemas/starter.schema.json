@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/starter.schema.json",
+  "title": "Starter classification",
+  "description": "One classification of a starter artifact (type: starter) against the seed concept vocabulary. Append-only in staging/starters.jsonl; the latest record per artifact wins. Starters are reference material to build from and never yield position claims.",
+  "type": "object",
+  "required": ["artifact_id", "owner", "summary", "concepts", "classifier", "classified_at"],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {"type": "string", "pattern": "^art_[0-9a-f]{12}$"},
+    "owner": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "concepts": {"type": "array", "items": {"type": "string", "pattern": "^concept:"}},
+    "proposed_concepts": {"type": "array", "items": {"type": "string"}, "description": "Legacy: present only on records written before 2026-10-03; starters no longer propose concepts."},
+    "classifier": {
+      "type": "object",
+      "required": ["version", "prompt_hash", "model"],
+      "properties": {
+        "version": {"type": "string"},
+        "prompt_hash": {"type": "string"},
+        "model": {"type": "string"}
+      }
+    },
+    "classified_at": {"type": "string", "format": "date-time"}
+  }
+}

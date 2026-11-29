@@ -1,0 +1,35 @@
+{
+  "id": "beverage",
+  "description": "Drinks and what they are made from. Generic vocabulary only: the kinds and relations that may exist, never any instance of them.",
+  "kinds": {
+    "drink": {"description": "A named drink, independent of any one recipe.", "active": true, "sources": ["menu", "spec-sheet"]},
+    "spec": {"description": "One recipe version of a drink.", "active": true, "sources": ["spec-sheet"]},
+    "ingredient": {"description": "A category of ingredient, such as a style of spirit or a kind of syrup.", "active": true, "sources": ["starter", "spec-sheet"]},
+    "product": {"description": "A specific bottled or packaged product.", "active": true, "sources": ["starter", "spec-sheet"]},
+    "producer": {"description": "The maker of a product: a distillery, brewery, winery or brand house.", "active": true, "sources": ["starter"]},
+    "technique": {"description": "A preparation method.", "active": true, "sources": ["spec-sheet"]},
+    "glassware": {"description": "A serving vessel.", "active": true, "sources": ["spec-sheet"]}
+  },
+  "relations": {
+    "is_a": {"description": "Category hierarchy.", "from": ["ingredient"], "to": ["ingredient"], "active": true},
+    "instance_of": {"description": "A product belongs to an ingredient category.", "from": ["product"], "to": ["ingredient"], "active": true},
+    "made_by": {"description": "A product's producer.", "from": ["product"], "to": ["producer"], "active": true},
+    "has_spec": {"description": "A drink's recipe versions.", "from": ["drink"], "to": ["spec"], "active": true},
+    "uses": {"description": "A recipe uses an ingredient or product.", "from": ["spec"], "to": ["ingredient", "product"], "attrs": ["amount", "unit"], "active": true},
+    "riff_of": {"description": "A drink is a variant of another drink.", "from": ["drink"], "to": ["drink"], "active": true},
+    "uses_technique": {"description": "A recipe uses a preparation method.", "from": ["spec"], "to": ["technique"], "active": true},
+    "served_in": {"description": "A recipe's serving vessel.", "from": ["spec"], "to": ["glassware"], "active": true}
+  },
+  "seed_concepts": [
+    {"label": "Balance", "aliases": ["balanced"], "description": "How sweet, sour, bitter, strong and dilute sit against each other in a drink."},
+    {"label": "Dilution", "aliases": ["water content"], "description": "Water added by ice, stirring, shaking or topping, and how much of it a drink wants."},
+    {"label": "Sweetener", "aliases": ["syrup", "sugar"], "description": "Sugar in any form a drink uses, and how much."},
+    {"label": "Citrus", "aliases": ["citrus juice"], "description": "Juice, peel and acid from citrus fruit, and how it is prepared and kept."},
+    {"label": "Ice", "aliases": [], "description": "The ice a drink is built, chilled or served on, and its size and quality."},
+    {"label": "Glassware", "aliases": ["glass"], "description": "The vessel a drink is served in and how it is prepared."},
+    {"label": "Garnish", "aliases": [], "description": "What is added on or in the glass after the drink is made."},
+    {"label": "Substitution", "aliases": ["swap"], "description": "Replacing one ingredient or product with another, and when that is acceptable."},
+    {"label": "Service", "aliases": ["hospitality"], "description": "How drinks are offered, made and handed over to a guest."},
+    {"label": "No and low alcohol", "aliases": ["zero proof", "low abv"], "description": "Drinks made with little or no alcohol."}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/entity-decision.schema.json",
+  "title": "Entity decision",
+  "description": "One curator decision in staging/entity-decisions.jsonl, written by a review surface outside this repository and applied by `brain commit-nominations`. Several targets make a batch; flagged proposals are refused in a batch. Each (decision, target) is applied once and its outcome kept in entities/resolutions.jsonl.",
+  "type": "object",
+  "required": ["decision", "curator", "decided_at"],
+  "properties": {
+    "id": {"type": "string", "description": "Recommended. Without it the line's content hash is its id."},
+    "decision": {"enum": ["accept", "reject", "edit", "merge"]},
+    "target": {"type": "string", "description": "A proposal id, or an approved entity id for edit and merge."},
+    "targets": {"type": "array", "items": {"type": "string"}, "description": "accept or reject only: a batch."},
+    "batch": {"type": "boolean"},
+    "into": {"type": "string", "description": "merge only: the entity (or accepted proposal) that survives."},
+    "changes": {
+      "type": "object",
+      "description": "edit only. Entities: label, aliases, kind (kind only on proposals). Edge proposals: rel, from, to. external_ids may not be set.",
+      "properties": {
+        "label": {"type": "string"},
+        "aliases": {"type": "array"},
+        "kind": {"type": "string"},
+        "rel": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"}
+      },
+      "not": {"required": ["external_ids"]}
+    },
+    "curator": {"type": "string", "minLength": 1},
+    "decided_at": {"type": "string", "format": "date-time"},
+    "note": {"type": "string"}
+  },
+  "oneOf": [{"required": ["target"]}, {"required": ["targets"]}]
+}

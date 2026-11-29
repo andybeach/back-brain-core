@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/concept.schema.json",
+  "title": "Concept",
+  "description": "An owner-local vocabulary entry. Seeded by the curator; the extractor may only map to these or propose additions.",
+  "type": "object",
+  "required": ["id", "owner", "label", "aliases", "created_by"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^concept:[a-z0-9-]+$"},
+    "owner": {"type": "string"},
+    "label": {"type": "string"},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "description": {"type": "string"},
+    "created_by": {"enum": ["curator"]}
+  }
+}

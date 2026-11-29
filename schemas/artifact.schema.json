@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backbrain/schemas/artifact.schema.json",
+  "title": "Artifact",
+  "description": "An immutable piece of evidence. Content lives in a sibling Markdown file referenced by content_path.",
+  "type": "object",
+  "required": [
+    "id",
+    "owner",
+    "type",
+    "sensitivity",
+    "policies",
+    "publication_permission",
+    "title",
+    "source",
+    "content_hash",
+    "evidence_date",
+    "captured_at",
+    "content_path"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^art_[0-9a-f]{12}$"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "description": "essay | sidebar | system-alert | deep-cut | guide | note | transcript | starter | menu | spec-sheet | inventory | interview | other. Venue types (menu, spec-sheet, inventory, interview) default to internal sensitivity; menu, spec-sheet and inventory are records, never mined for positions, and an interview is mined turn by turn with code-set speaker attribution (2026-10-21 amendment)."
+    },
+    "sensitivity": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "privileged"
+      ]
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publication_permission": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "system",
+        "native_id",
+        "locator"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "description": "substack | drafts | file | plaud | ..."
+        },
+        "native_id": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "description": "URL or path in the source system"
+        }
+      }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "content_path": {
+      "type": "string"
+    },
+    "evidence_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the evidence was published or authored; drives valid_from"
+    },
+    "evidence_date_confidence": {
+      "enum": [
+        "stated",
+        "inferred",
+        "unknown"
+      ]
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "previous_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^art_[0-9a-f]{12}$"
+    },
+    "locators": {
+      "type": "array",
+      "description": "Section/paragraph map of the normalized content, e.g. §2¶3",
+      "items": {
+        "type": "object",
+        "required": [
+          "locator",
+          "section",
+          "paragraph"
+        ],
+        "properties": {
+          "locator": {
+            "type": "string"
+          },
+          "section": {
+            "type": "integer"
+          },
+          "paragraph": {
+            "type": "integer"
+          },
+          "heading": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "speaker_attribution": {
+      "enum": [
+        "required"
+      ],
+      "description": "From front matter (2026-10-21 amendment): the body is speaker turns, split one block per turn, and a claim may be asserted by the curator only from the curator's own turns. Interviews are always treated this way."
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional speaker labels from front matter; when present only these labels start a speaker's turn."
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Optional import batch from front matter (2026-10-12 amendment): the entity queue lists the batches each proposal's sources belong to, so one import can be decided as one batch."
+    }
+  }
+}
