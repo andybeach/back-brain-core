@@ -2,6 +2,8 @@
 
 Core code for the Back Brain: a canon-managed personal archive with IP walls as a first-class property. This repository holds **schemas, the policy evaluator, prompt templates, the CLI, and tests**. It never holds owner-derived content: no concept names learned from content, no people, no claims, no embeddings. Each owner (a publication, a business, a client) has its own separate repository that this code operates on.
 
+Reviewing this project? Start with the [reviewer's guide](REVIEW.md) and the one-page [architecture](docs/ARCHITECTURE.md).
+
 ## Setup
 
 ```bash
